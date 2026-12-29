@@ -1,0 +1,20 @@
+# Nothing that could hold a key, a password or a token belongs in git
+*.xlsx
+*.xls
+*.csv
+~$*
+.env
+.env.*
+.vault-token
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_*
+vault-data/
+vault.hcl
+*.log
+
+__pycache__/
