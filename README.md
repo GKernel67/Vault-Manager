@@ -6,6 +6,10 @@ Vault Manager is a local web page that gives you a better way. Your keys stay in
 
 It runs on your own computer, on Windows and on Linux (Debian). It needs Python 3.8 or newer, and nothing else to install apart from Vault.
 
+![The Create token window: a token for an AI agent that opens two ticked secrets, read only, for 2 hours](docs/create-token.png)
+
+The data in the screenshots is made up.
+
 - [What it does](#what-it-does)
 - [What it can't do](#what-it-cant-do)
 - [Set it up from the beginning](#set-it-up-from-the-beginning)
@@ -30,6 +34,8 @@ It runs on your own computer, on Windows and on Linux (Debian). It needs Python 
 
 The app sets the first five when it creates the token, and Vault enforces them from then on. The activity comes from Vault's own log, which you turn on once in [step 9](#9-turn-on-the-activity-log-recommended). The rules for its behaviour are only a request to the agent. If you later change a policy that a token uses, the token's access changes too.
 
+![The Activity page: what each token read or changed, and two refused attempts by AI agents](docs/activity.png)
+
 **Managing your keys**
 
 - **Secrets:** every key and password in one list, grouped by server or project, with its location, fields and notes. Add, change, rename a field, delete and restore. Store text or whole files.
@@ -39,6 +45,8 @@ The app sets the first five when it creates the token, and Vault enforces them f
 - **Activity:** who used which secret and when. Filter by token, secret or IP address, or show only AI agents or only refused attempts, such as with an expired or revoked token.
 - **Find:** press `Ctrl+K` or `/` to jump to any secret, server or policy.
 - **Port:** choose Vault's port when you sign in.
+
+![The Secrets page: every secret grouped by server, with its location, fields and commands](docs/secrets.png)
 
 **Key-value secrets only**
 
@@ -274,6 +282,8 @@ sudo usermod -aG vault "$USER"
 6. Press **Review**, check what it can open, and press **Create token**.
 7. **Give the agent its token:** copy the commands, run them in a terminal, and start the agent from that same terminal. The token then stays out of the chat.
 8. **Tell it the rules:** copy them into the chat. They list what the token opens, and hold no secrets.
+
+![The window after creating a token: the commands that give the agent its token, and the rules to paste into the chat](docs/token-ready.png)
 
 When the task is done, press **Revoke**. If you forget, the token stops working at the end of its lifetime. **Activity** shows what the agent used, and whether anyone tried the token afterwards.
 
